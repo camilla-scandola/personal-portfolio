@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tokyo Urban Relief Analysis | Camilla Scandola</title>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,700&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/style.css">
 </head>
 <body class="project-page">
@@ -20,24 +20,101 @@
   <main class="story">
 
     <section>
-      <h1>Tokyo Urban Relief Analysis</h1>
-      <p>Your introduction to the project goes here.</p>
-      <img src="images/dashboard-1.png" alt="Dashboard of urban density and green space in Tokyo">
-    </section>
-
-    <!-- To add a section, copy from <section> to </section> and paste it below -->
-    <section>
-      <h2>Section title</h2>
-      <p>Your text goes here.</p>
-      <!-- To add an image: upload it to the images folder, remove the arrows
-           around the next line and change the file name.
-      <img src="images/your-image.png" alt="Describe the image">
-      -->
+      <div class="title-block">
+        <h1>Tokyo Urban Relief Analysis</h1>
+        <!-- TEMPORARY: replace with the real intro -->
+        <p style="margin: -20px 0 0;">[Temporary] I need to add a brief intro here.</p>
+      </div>
     </section>
 
     <section>
-      <h2>Section title</h2>
-      <p>Your text goes here.</p>
+      <div class="concept">
+        <img src="images/nezu%20garden.png" alt="A tree in a Tokyo garden in front of a glass building">
+        <div>
+          <p><strong lang="ja">緑の東京、未来へ</strong> <em>(A green Tokyo towards the future)</em></p>
+          <p>Tokyo is the world's most populated metropolitan area, home to nearly 40 million people. Through this project, my goal was to explore how extreme urban density can coexist with sustainable development</p>
+          <p>The goal of my analysis is to track how green infrastructure has evolved across Tokyo's 23 wards between 2016 and 2023, by identifying which wards show the strongest signals of greening even under significant urban pressure, and to quantify how green space, urban density, sustainability certification, and flood risk interact across the city, synthesising these dimensions into a composite Urban Relief Index (0-100)</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="slide-title left">Data Structures</h2>
+      <div class="data">
+        <ol>
+          <li><strong>PLATEAU 3D City Model (Tokyo)</strong><br>
+            Geospatial data in CityGML format (buildings, land use, infrastructures)
+            <div class="records">
+              <p>~2.7 million building records</p>
+              <img src="images/tokyo-data-sticker.png" alt="">
+            </div>
+          </li>
+          <li><strong>Tokyo Metropolitan Government (Green Space Data)</strong><br>Ward-level park + ward areas and temporal evolution of green</li>
+          <li><strong>CASBEE Certified Buildings Dataset</strong><br>Sustainability-certified infrastructures across Tokyo</li>
+        </ol>
+        <img src="images/tokyo-plateau.png" alt="PLATEAU data coverage map of Tokyo's 23 wards">
+      </div>
+    </section>
+
+    <section>
+      <h2 class="slide-title left">Data Aggregation &amp; Indicators</h2>
+      <p>I unified the datasets at a common ward level, rebuilt park data into a consistent ward × year time series, and standardized all outputs for comparison:</p>
+      <div class="aggregation">
+      <div class="cards">
+        <div class="card">
+          <h3>Urban density</h3>
+          <p>Building footprint as a proxy for land use, plus built volume and average height to capture urban intensity</p>
+        </div>
+        <div class="card">
+          <h3>Green space</h3>
+          <p>Share of green space relative to total ward area</p>
+        </div>
+        <div class="card">
+          <h3>Sustainability</h3>
+          <p>Certified buildings, normalized for comparability</p>
+        </div>
+        <div class="card">
+          <h3>Flood risk</h3>
+          <p>Proportion of built area exposed to high flood risk</p>
+        </div>
+      </div>
+      <img class="diagram" src="images/EER%20tokyo_smart_city.png" alt="Database diagram of the CASBEE, parks, ward area and building tables and their views">
+      </div>
+    </section>
+
+    <section class="side-by-side">
+      <div class="panel">
+        <div>
+          <h2 class="slide-title left">Data Viz Objectives</h2>
+          <ul>
+          <li>How does green space distribution vary across wards?</li>
+          <li>Does higher density limit or encourage green development?</li>
+          <li>How have green spaces evolved over time?</li>
+          <li>How can Tokyo wards be classified based on these environmental patterns?</li>
+        </ul>
+        </div>
+        <div>
+          <h2 class="slide-title left">Urban Relief Index</h2>
+          <ul>
+          <li><strong>Standardization:</strong> all indicators rescaled to 0–100</li>
+          <li><strong>Direction alignment:</strong> density and flood risk flipped; green space and green buildings kept</li>
+          <li><strong>Balanced weighting:</strong> no single factor takes over</li>
+          <li><strong>Composite score:</strong> one overall balance score per ward</li>
+        </ul>
+        </div>
+      </div>
+      <img src="images/tokyo-urban-matrix.png" alt="Urban Profile Matrix: Tokyo wards by ground coverage and green space">
+      <img src="images/tokyo-wards.png" alt="Map of the Urban Relief Index by ward, with Koto highlighted at 62.73">
+    </section>
+
+    <section>
+      <h2 class="slide-title left dashboard-title">Spatial &amp; Temporal Analysis</h2>
+      <img src="images/dashboard-2.png" alt="Dashboard showing how green space and green buildings in Tokyo wards changed over time">
+    </section>
+
+    <section>
+      <h2 class="slide-title left dashboard-title">Urban Planning &amp; Classification Analysis</h2>
+      <img src="images/dashboard-1.png" alt="Dashboard classifying Tokyo wards by urban density and green space">
     </section>
 
   </main>
