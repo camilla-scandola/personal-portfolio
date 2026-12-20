@@ -84,18 +84,106 @@ footer a { color: black; text-decoration: none; }
   color: white;
   font-size: 1.15rem;
   line-height: 1.6;
-  background: #4a58f5 url("../images/clickable-dashboard-background-1.png") center / cover;
+  background: linear-gradient(#5464f780, #5464f780), #4a58f5 url("../images/clickable-dashboard-background-1.png") center / cover;
 }
 .story > * { max-width: 900px; margin-left: auto; margin-right: auto; }
 .story h1 { font-size: 2.5rem; line-height: 1.2; }
 .story h2 { margin-top: 64px; }
-.story img { display: block; width: 100%; height: auto; margin-top: 24px; border-radius: 16px; }
+.story img { display: block; width: 100%; height: auto; margin-top: 24px; border-radius: 0; }
+
+/* Title at the top of the project page */
+.story .title-block h1 { margin-bottom: 40px; }
+.japanese { margin-top: 0; font-family: "Noto Sans JP", sans-serif; font-weight: 700; font-size: 1.5rem; }
+.subtitle { margin-bottom: 40px; font-size: 1.25rem; font-style: italic; font-weight: 700; }
+
+/* Concept: photo on the left, text on the right */
+.concept { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 40px; align-items: start; }
+.story .concept img { margin: 0; border-radius: 0; }
+.story .slide-title { margin: 0 0 24px; padding-bottom: 4px; text-align: right; font-size: 2.2rem; font-weight: 400; border-bottom: 2px solid white; }
+.concept em { font-weight: 400; }
+
+/* Data Structures: list on the left, map on the right */
+.story .slide-title.left { margin-top: 64px; text-align: left; }
+.data { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.data ol { margin: 0; padding-left: 20px; }
+.data li { margin-bottom: 24px; }
+.data ul li { margin-bottom: 0; }
+.records { display: flex; align-items: center; gap: 16px; }
+.story .data .records img { width: 90px; margin: 0; border-radius: 0; }
+.story .data > img { margin: 0; border-radius: 0; }
+
+/* Aggregation Logic and Indicators: text column next to the tall diagram */
+.data.top { align-items: start; }
+/* Indicator cards */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.card { padding: 20px 24px; color: black; background: white; border: 3px solid black; border-radius: 24px; }
+.card h3 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 900; }
+.card p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.story img.diagram { max-width: 260px; margin: 32px auto 0; border-radius: 0; }
+
+
+/* Objectives and Index, next to each other */
+.side-by-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+/* One see-through shape holding both texts */
+.panel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 28px 32px; background: #ffffff24; border: 3px solid black; border-radius: 32px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.story .panel .slide-title { margin-top: 0; font-size: 1.6rem; text-align: center; }
+.story .side-by-side img { margin: 0; aspect-ratio: 11 / 10; object-fit: contain; background: white; border-radius: 0; }
+.side-by-side ul, .side-by-side ol { padding-left: 20px; font-size: 0.95rem; }
+.side-by-side li { margin-bottom: 8px; }
+.side-by-side ul { margin-bottom: 0; }
+.panel li:last-child { margin-bottom: 0; }
+
+/* Dashboard titles centred above their line */
+.story .slide-title.left.dashboard-title { text-align: center; }
+
+/* Indicators: cards stacked on the left, diagram on the right */
+.aggregation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 32px; align-items: center; margin-top: 24px; }
+.aggregation .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; }
+.story .aggregation img.diagram { max-width: 100%; margin: 0; }
+
+/* One see-through panel holding the four indicators, diagram at the same height */
+.aggregation { align-items: stretch; }
+.aggregation .cards { gap: 0; padding: 8px 28px; background: #ffffff24; border: 3px solid black; border-radius: 32px; align-content: space-evenly; }
+.aggregation .card { padding: 14px 0; color: white; background: none; border: 0; border-radius: 0; }
+.story .aggregation img.diagram { align-self: stretch; height: 100%; min-height: 0; object-fit: contain; background: white; }
 
 /* Phones: everything in one column */
 @media (max-width: 760px) {
   body { display: block; }
   .project-page { height: auto; }
   .story { padding: 40px 24px; }
+  .concept, .data, .cards, .side-by-side, .panel, .aggregation { grid-template-columns: minmax(0, 1fr); }
   #bio { border-right: 0; border-bottom: 3px solid black; }
   #projects { grid-template-columns: minmax(0, 1fr); padding: 32px; }
 }
+
+/* Project page: blue and pink band behind the title, white page below, layered cards */
+.story { color: black; background: white; padding-top: 0; }
+.story > section:first-child { max-width: none; margin: 0 -9.52% 48px; padding: 72px 9.52% 56px; color: white; border-bottom: 3px solid black; background: #4a58f5 url("../images/clickable-dashboard-background-1.png") right top / cover; }
+.story .title-block { max-width: 900px; margin: 0 auto; }
+.story .title-block h1 { margin-top: 0; }
+.story .slide-title { border-bottom-color: black; }
+
+.data ol,
+.aggregation .cards,
+.panel { position: relative; isolation: isolate; background: none; border: 3px solid transparent; -webkit-backdrop-filter: none; backdrop-filter: none; margin-right: 14px; margin-bottom: 14px; }
+.data ol::before,
+.aggregation .cards::before,
+.panel::before,
+.data ol::after,
+.aggregation .cards::after,
+.panel::after { content: ""; position: absolute; inset: -3px; border: 3px solid black; border-radius: 32px; }
+.data ol::before,
+.aggregation .cards::before,
+.panel::before { z-index: -2; transform: translate(14px, 14px); background: url("../images/clickable-dashboard-background-1.png") center / cover; }
+.data ol::after,
+.aggregation .cards::after,
+.panel::after { z-index: -1; background: white; }
+.aggregation .card { color: black; }
+.data ol { padding: 24px 28px 24px 48px; }
+.data ol li:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .story { padding-top: 0; }
+  .story > section:first-child { margin: 0 -24px 32px; padding: 40px 24px; }
+}
+@media (min-width: 761px) { .data { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); } }
